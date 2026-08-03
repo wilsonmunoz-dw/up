@@ -1,0 +1,238 @@
+.personajes-test{
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    place-items: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: #f6bf00;
+    border-radius: 2.5rem;
+    overflow: hidden;
+}
+
+.test-copy{
+    z-index: 3;
+}
+
+.test-copy h3{
+    margin: 0 0 .75rem;
+    font-size: clamp(2.2rem,5vw,4.8rem);
+    line-height: .95;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 5px 0 rgba(0,0,0,.12);
+}
+
+.test-copy p{
+    margin: 0 0 1.5rem;
+    color: #fff;
+    font-size: clamp(1rem,1.8vw,2rem);
+    line-height: 1.05;
+    font-weight: 700;
+    max-width: 650px;
+}
+
+.test-btn{
+    border: 0;
+    cursor: pointer;
+    padding: 1rem 3rem;
+    border-radius: 999px;
+    background: #6d54b7;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 12px 20px rgba(0,0,0,.18);
+    transition: .3s;
+}
+
+.test-btn:hover{
+    transform: translateY(-5px) scale(1.03);
+}
+
+.test-marco{
+    position: relative;
+    width: 180px;
+    z-index: 2;
+}
+
+.test-marco > img{
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,.18));
+}
+
+.test-marco {
+    position: relative;
+    width: 180px;
+    z-index: 2;
+}
+
+.test-marco > img.resultado-frame {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,.18));
+}
+
+.resultado-personaje {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50% !important;
+    max-width: 50% !important;
+    height: 60%;
+    max-height: 60%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: .25rem;
+    z-index: 3;
+}
+
+.resultado-nombre{
+    margin-top: .4rem;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.hidden{
+    display: none;
+}
+
+.test-group{
+    width: 220px;
+    position: absolute;
+    left: 1rem;
+    bottom: .75rem;
+    z-index: 2;
+    animation: floatGroup 4s ease-in-out infinite;
+}
+
+.quiz-modal{
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+    z-index: 1000;
+}
+
+.quiz-modal.active{
+    opacity: 1;
+    visibility: visible;
+}
+
+.quiz-box{
+    width: 100%;
+    max-width: 700px;
+    padding: 2rem;
+    border-radius: 2rem;
+    background: #fff;
+    position: relative;
+    animation: modalUp .35s ease;
+}
+
+.quiz-close{
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.quiz-progress{
+    margin-bottom: 2rem;
+}
+
+.quiz-count{
+    display: block;
+    margin-bottom: .75rem;
+    font-weight: 800;
+    color: #4d2f93;
+}
+
+.quiz-bar{
+    height: 12px;
+    border-radius: 999px;
+    background: #ececec;
+    overflow: hidden;
+}
+
+.quiz-bar span{
+    display: block;
+    width: 10%;
+    height: 100%;
+    background: #f6bf00;
+    transition: .35s;
+}
+
+.quiz-question{
+    margin: 0 0 1.5rem;
+    color: #07134f;
+    font-size: 1.6rem;
+}
+
+.quiz-options{
+    display: grid;
+    gap: 1rem;
+}
+
+.quiz-option{
+    border: 0;
+    cursor: pointer;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: #f5f5f5;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.quiz-option:hover{
+    background: #f6bf00;
+    transform: translateY(-3px);
+}
+
+@keyframes modalUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:none;}
+}
+
+@keyframes resultPop{
+    from{opacity:0;transform:scale(.7);}
+    to{opacity:1;transform:scale(1);}
+}
+
+@keyframes floatGroup{
+    50%{transform:translateY(-10px);}
+}
+
+@media (min-width:768px){
+    .personajes-test{
+        grid-template-columns: 180px 1fr 180px;
+        align-items: center;
+        width: 80%;
+        margin: auto;
+        padding: 2.5rem 3rem;
+    }
+
+    .test-copy{
+        text-align: center;
+    }
+
+    .test-group{
+        width: 220px;
+        left: 1rem;
+        bottom: .75rem;
+
+    }
+}
